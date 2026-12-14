@@ -1,0 +1,20 @@
+# Obtain the certificate before enabling this HTTPS server block.
+server {
+    listen 443 ssl;
+    server_name admin.woodzyhome.ir;
+    ssl_certificate /etc/letsencrypt/live/admin.woodzyhome.ir/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/admin.woodzyhome.ir/privkey.pem;
+    client_max_body_size 6m;
+    location / {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+}
+server {
+    listen 80;
+    server_name admin.woodzyhome.ir;
+    return 301 https://admin.woodzyhome.ir$request_uri;
+}

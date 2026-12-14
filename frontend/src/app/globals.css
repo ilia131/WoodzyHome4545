@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* WoodzyHome design system (ported from woodzy-home-new). Page-level layout lives in Tailwind classes;
+   the rules below style the shared account / checkout building blocks (Panel, DataTable, forms) that are
+   rendered by server components and keep their semantic class names. */
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-[#E6E5E1] text-light-on-surface font-body min-h-screen antialiased overflow-x-hidden; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-walnut-brand; }
+  input, select, textarea { @apply font-body; }
+}
+
+@layer components {
+  .no-scrollbar, .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar, .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded focus:bg-walnut-brand focus:text-light-on-primary; }
+  .container { @apply max-w-[1360px] mx-auto px-gutter-md sm:px-gutter-lg; }
+
+  /* Buttons */
+  .button { @apply inline-flex items-center justify-center gap-gutter-sm rounded px-6 py-3 bg-walnut-brand text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-walnut-warm disabled:opacity-50 disabled:pointer-events-none; }
+  .button-secondary { @apply bg-light-surface-container-lowest text-light-on-surface border border-warm-taupe hover:bg-sand-cream; }
+  .chips-button { @apply inline-flex items-center justify-center gap-1.5 rounded border border-warm-taupe bg-light-surface-container-lowest px-3 py-2 font-label text-label-md text-light-on-surface hover:bg-sand-cream disabled:opacity-50 disabled:pointer-events-none transition-colors duration-state-change; }
+  .inline-link { @apply inline-flex items-center gap-1 font-label text-label-lg text-walnut-brand hover:underline; }
+  .actions { @apply flex flex-wrap items-center gap-gutter-sm; }
+  .actions > a:not(.button):not(.inline-link) { @apply font-label text-label-lg text-walnut-brand hover:underline; }
+
+  /* Cards / panels */
+  .workspace-panel, .panel { @apply bg-light-surface-container-lowest border border-warm-taupe rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md min-w-0; }
+  .workspace-panel > h2, .panel > h2 { @apply font-title text-title-lg text-light-on-surface; }
+  .workspace-panel h3, .panel h3 { @apply font-title text-title-md text-light-on-surface; }
+  .workspace-panel p, .panel p { @apply font-body text-body-md text-light-on-surface-variant; }
+  .workspace-panel details { @apply border border-sand-muted rounded p-gutter-sm sm:p-gutter-md; }
+  .workspace-panel summary { @apply cursor-pointer font-label text-label-lg text-light-on-surface; }
+  .workspace-panel details[open] > summary { @apply mb-gutter-md; }
+  .empty { @apply flex flex-col items-center text-center gap-gutter-sm py-gutter-xl px-gutter-md bg-light-surface-container-lowest border border-warm-taupe rounded-md font-body text-body-md text-light-on-surface-variant; }
+  .status-page { @apply flex flex-col items-center text-center gap-gutter-md py-section; }
+  .status-page h1 { @apply font-headline text-headline-md text-light-on-surface; }
+  .route-loading { @apply min-h-[40vh] font-body text-body-md text-light-on-surface-variant; }
+
+  /* Forms */
+  .workspace-form { @apply grid grid-cols-1 sm:grid-cols-2 gap-gutter-md; }
+  .workspace-form > label { @apply flex flex-col gap-1.5 font-label text-label-md text-light-on-surface; }
+  .workspace-form > label:has(textarea), .workspace-form > .form-error, .workspace-form > button, .workspace-form > .checkbox-field { @apply sm:col-span-2; }
+  .workspace-form > button.button { @apply justify-self-start; }
+  .workspace-form input:not([type=checkbox]):not([type=radio]):not([type=hidden]), .workspace-form select, .workspace-form textarea,
+  .field-control { @apply w-full rounded border border-warm-taupe bg-light-surface-container-low px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-walnut-brand focus:ring-0; }
+  .workspace-form textarea { @apply min-h-28; }
+  .workspace-form [aria-invalid=true] { @apply border-light-error; }
+  .checkbox-field, .workspace-form > label.checkbox-field { @apply inline-flex flex-row items-center justify-start gap-2 font-body text-body-md text-light-on-surface; }
+  .checkbox-field input, .workspace-form input[type=checkbox] { @apply rounded border-warm-taupe text-walnut-brand focus:ring-walnut-brand; }
+  .field-error { @apply font-body text-body-sm text-light-error; }
+  .form-error { @apply rounded border border-light-error/40 bg-light-error-container px-3 py-2 font-body text-body-sm text-light-on-error-container; }
+  .inline-form { @apply inline-flex flex-wrap items-center gap-gutter-sm; }
+  .workspace-feedback, .store-toast { @apply rounded border border-success/40 bg-success/10 px-3 py-2 font-body text-body-sm text-light-on-surface; }
+
+  /* Tables */
+  .table-scroll { @apply overflow-x-auto rounded border border-sand-muted; }
+  .table-scroll table { @apply w-full border-collapse font-body text-body-sm; }
+  .table-scroll th { @apply bg-sand-cream/60 px-3 py-2.5 text-start font-label text-label-md text-light-on-surface whitespace-nowrap; }
+  .table-scroll td { @apply border-t border-sand-muted px-3 py-2.5 align-middle text-light-on-surface; }
+  .table-scroll td a { @apply text-walnut-brand hover:underline; }
+  .pagination { @apply flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-md font-label text-label-md; }
+  .pagination a { @apply rounded border border-warm-taupe bg-light-surface-container-lowest px-4 py-2 hover:bg-sand-cream; }
+  .pagination [aria-current=page], .pagination > span { @apply rounded bg-walnut-brand px-3 py-2 text-light-on-primary tabular-nums; }
+
+  /* Dashboard */
+  .metric-grid { @apply grid grid-cols-1 xs:grid-cols-3 gap-gutter-sm sm:gap-gutter-md; }
+  .metric-grid > a { @apply flex flex-col gap-0.5 rounded-md border border-warm-taupe bg-light-surface-container-lowest p-gutter-md font-body text-body-sm text-light-on-surface-variant hover:border-walnut-brand transition-colors duration-state-change; }
+  .metric-grid strong { @apply font-title text-title-lg text-walnut-brand tabular-nums; }
+
+  /* Group payment */
+  .group-payment-panel { @apply gap-gutter-sm; }
+  .group-payment-order { @apply flex items-center gap-gutter-sm rounded border border-sand-muted p-gutter-sm; }
+  .group-payment-number { @apply flex-1 font-label text-label-lg; }
+  .group-payment-amount { @apply font-title text-title-sm text-walnut-brand tabular-nums; }
+  .group-payment-total { @apply font-title text-title-md text-light-on-surface; }
+  .group-payment-result { @apply flex flex-col gap-gutter-md; }
+  .group-payment-allocations { @apply grid gap-gutter-sm; }
+  .group-payment-allocation { @apply flex flex-wrap items-center justify-between gap-gutter-sm rounded border border-sand-muted p-gutter-sm; }
+}
+
+@layer components {
+  .auth-screen .workspace-form { @apply sm:grid-cols-1; }
+  .auth-screen .workspace-form > * { @apply sm:col-span-1; }
+  .auth-screen > .workspace-panel { @apply max-w-md mx-auto w-full p-gutter-md sm:p-gutter-xl; }
+  .auth-screen > .workspace-panel > h2 { @apply font-headline text-headline-sm sm:text-headline-md; }
+  .auth-screen > .workspace-panel > a { @apply font-label text-label-lg text-walnut-brand hover:underline; }
+  .auth-screen.container { @apply py-gutter-lg sm:py-section; }
+}

@@ -1,0 +1,24 @@
+services:
+  admin-frontend:
+    build:
+      context: .
+      dockerfile: admin-frontend/Dockerfile
+    env_file:
+      - admin-frontend/.env.production
+    ports:
+      - "127.0.0.1:3008:3001"
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 0.75
+    networks:
+      - woodzy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  woodzy:
+    external: true
+    name: woodzyhome_default

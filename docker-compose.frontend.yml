@@ -1,0 +1,25 @@
+services:
+  storefront:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        DJANGO_API_URL: https://api.woodzyhome.ir/api/v1
+        DJANGO_MEDIA_URL: https://api.woodzyhome.ir/media
+        STORE_CURRENCY: IRR
+        WOODZY_TEST_PAYMENTS: "0"
+        WOODZY_SHOWCASE: "0"
+    env_file:
+      - frontend/.env.production
+    ports:
+      - "127.0.0.1:3007:3000"
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    networks:
+      - woodzy
+
+networks:
+  woodzy:
+    external: true
+    name: woodzyhome_default

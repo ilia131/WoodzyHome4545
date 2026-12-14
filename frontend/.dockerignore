@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+**/*.bak
+**/*.bak-*
+**/*.tsbuildinfo
+npm-debug.log*
+coverage
+playwright-report
+test-results
